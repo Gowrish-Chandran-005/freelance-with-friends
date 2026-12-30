@@ -118,7 +118,7 @@ export function useScrollReveal() {
       const vh = window.innerHeight || 800;
 
       // Only apply subtle hero preview parallax on desktop viewports.
-      const heroPreview = document.querySelector<HTMLElement>('.hero-preview-card');
+      const heroPreview = document.querySelector<HTMLElement>('.showreel-card');
       if (heroPreview && window.innerWidth >= 920) {
         const offset = Math.min(scrollY * 0.06, 28);
         heroPreview.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);

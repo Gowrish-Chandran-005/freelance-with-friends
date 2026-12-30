@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { HeroShowreel } from '../components/HeroShowreel';
 import { siteConfig } from '../data/siteConfig';
 import { services } from '../data/services';
 import { projects } from '../data/projects';
@@ -55,25 +56,7 @@ export function HomePage() {
             </div>
 
             <div className="hero-side-col">
-              <div className="hero-preview-card" aria-hidden="true">
-                <div className="hero-preview-window">
-                  <div className="hero-preview-dots">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="hero-preview-grid">
-                    <div className="hero-preview-tile t1" />
-                    <div className="hero-preview-tile t2" />
-                    <div className="hero-preview-tile t3" />
-                    <div className="hero-preview-tile t4" />
-                  </div>
-                </div>
-                <span className="hero-preview-chip">
-                  <Sparkles size={13} />
-                  <span>Independent Team of 4</span>
-                </span>
-              </div>
+              <HeroShowreel />
 
               <p className="hero-supporting-copy">{siteConfig.hero.supportingCopy}</p>
               <p className="hero-agency-note">{siteConfig.hero.agencyIntro}</p>

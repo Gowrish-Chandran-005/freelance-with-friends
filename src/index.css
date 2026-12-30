@@ -3571,3 +3571,640 @@ svg {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   HERO ANIMATED WEB SHOWREEL (4-Scene Looping Video Card)
+   ========================================================= */
+.showreel-card {
+  border-radius: var(--radius-md);
+  background: #141935;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(74, 47, 168, 0.24);
+  border: 1px solid rgba(139, 62, 168, 0.28);
+  animation: heroFadeUp 680ms var(--ease-out-expo) 220ms both;
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  transition:
+    transform 400ms var(--ease-out-expo),
+    box-shadow 400ms var(--ease-out-expo);
+}
+
+.showreel-card:hover {
+  transform: translate3d(0, calc(var(--parallax-y, 0px) - 5px), 0);
+  box-shadow: 0 30px 60px rgba(74, 47, 168, 0.34);
+}
+
+.showreel-viewport {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: 0.85rem 0.95rem 0.7rem;
+  background: linear-gradient(135deg, #27309c 0%, #5a2da6 55%, #8b3ea8 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.showreel-dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+}
+
+.showreel-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -45px;
+  top: -45px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 62, 155, 0.55) 0%, transparent 70%);
+  pointer-events: none;
+  animation: reelGlowDrift 6s ease-in-out infinite alternate;
+}
+
+@keyframes reelGlowDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-28px, 24px, 0) scale(1.18);
+  }
+}
+
+.showreel-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.showreel-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 20, 48, 0.45);
+  backdrop-filter: blur(6px);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.showreel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.showreel-dot.is-live {
+  background: #ff5ab2;
+  box-shadow: 0 0 8px #ff5ab2;
+  animation: reelPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes reelPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+}
+
+.showreel-scene-tag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.showreel-stage {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0;
+  animation: reelSceneIn 480ms var(--ease-out-expo) both;
+}
+
+@keyframes reelSceneIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Scene 01: Web Dev Browser Build */
+.reel-scene {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.reel-browser {
+  width: 88%;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 9px;
+  overflow: hidden;
+  box-shadow: 0 14px 28px rgba(10, 12, 34, 0.34);
+}
+
+.reel-browser-bar {
+  height: 16px;
+  background: #eff2fa;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+}
+
+.reel-browser-bar span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.reel-url {
+  margin-left: 6px;
+  height: 5px;
+  flex: 1;
+  max-width: 90px;
+  border-radius: 4px;
+  background: #d9dfed;
+}
+
+.reel-browser-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.reel-hero-block {
+  border-radius: 6px;
+  background: linear-gradient(120deg, #4a2fa8, #6b2fa0);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reel-bar {
+  height: 6px;
+  border-radius: 4px;
+  background: #ffffff;
+  transform-origin: left center;
+  animation: reelBarGrow 550ms var(--ease-out-expo) both;
+}
+
+.reel-bar.w-75 {
+  width: 72%;
+}
+
+.reel-bar.w-50 {
+  width: 48%;
+  animation-delay: 110ms;
+}
+
+.reel-bar.dim {
+  opacity: 0.65;
+}
+
+@keyframes reelBarGrow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.reel-cta-chip {
+  width: 42px;
+  height: 11px;
+  border-radius: 999px;
+  background: #e83e9b;
+  margin-top: 2px;
+  animation: reelPopIn 400ms var(--ease-out-expo) 260ms both;
+}
+
+@keyframes reelPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reel-card-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.reel-mini-tile {
+  height: 28px;
+  border-radius: 5px;
+  animation: reelPopIn 420ms var(--ease-out-expo) both;
+}
+
+.reel-mini-tile.t-blue {
+  background: #dbeafe;
+  animation-delay: 240ms;
+}
+
+.reel-mini-tile.t-pink {
+  background: #fce7f3;
+  animation-delay: 340ms;
+}
+
+.reel-mini-tile.t-purple {
+  background: #ede9fe;
+  animation-delay: 440ms;
+}
+
+.reel-float-tag {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: #e83e9b;
+  color: #ffffff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 16px rgba(232, 62, 155, 0.45);
+  animation: reelPopIn 420ms var(--ease-out-expo) 520ms both;
+}
+
+/* Scene 02: UI/UX Dashboard */
+.reel-dash {
+  width: 88%;
+  height: 100%;
+  max-height: 112px;
+  background: #ffffff;
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  overflow: hidden;
+  box-shadow: 0 14px 28px rgba(10, 12, 34, 0.34);
+}
+
+.reel-dash-nav {
+  background: #f4f2fc;
+  padding: 9px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.reel-dash-nav span {
+  height: 5px;
+  border-radius: 3px;
+  background: #cbd5e1;
+}
+
+.reel-dash-nav span.active {
+  background: #6b2fa0;
+}
+
+.reel-dash-content {
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reel-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.reel-kpi {
+  height: 18px;
+  border-radius: 4px;
+  background: #ebf2ff;
+  animation: reelPopIn 360ms var(--ease-out-expo) 120ms both;
+}
+
+.reel-kpi.pink {
+  background: #ffe5f2;
+  animation-delay: 200ms;
+}
+
+.reel-chart-bars {
+  flex: 1;
+  background: #f8faff;
+  border-radius: 5px;
+  padding: 7px 9px;
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+}
+
+.reel-chart-bars span {
+  flex: 1;
+  height: var(--bar-h);
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #e83e9b 0%, #4a2fa8 100%);
+  transform-origin: bottom center;
+  animation: reelBarRise 620ms var(--ease-out-expo) var(--bar-d, 0ms) both;
+}
+
+@keyframes reelBarRise {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.reel-swatch-strip {
+  position: absolute;
+  right: 8px;
+  top: 2px;
+  display: flex;
+  gap: 4px;
+  animation: reelPopIn 420ms var(--ease-out-expo) 420ms both;
+}
+
+.reel-swatch-strip i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+/* Scene 03: Brand & Kinetic Typography */
+.reel-brand {
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.reel-brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mark-sq {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #ffffff;
+  animation: reelSpinIn 560ms var(--ease-out-expo) both;
+}
+
+.mark-circ {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #e83e9b;
+  animation: reelPopIn 560ms var(--ease-out-expo) 120ms both;
+}
+
+@keyframes reelSpinIn {
+  from {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.reel-kinetic-words {
+  display: flex;
+  gap: 0.45rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.reel-kinetic-words span {
+  display: inline-block;
+  animation: heroLineUp 520ms var(--ease-out-expo) both;
+}
+
+.reel-kinetic-words span.accent {
+  color: #ff9dd2;
+}
+
+.reel-orbit-ring {
+  position: absolute;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+  animation: spin 18s linear infinite;
+}
+
+/* Scene 04: AI Workflow Nodes */
+.reel-ai {
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.reel-workflow {
+  width: 96%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reel-node {
+  min-width: 50px;
+  padding: 0.45rem 0.4rem;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  animation: reelPopIn 440ms var(--ease-out-expo) both;
+}
+
+.reel-node.active {
+  background: rgba(255, 255, 255, 0.94);
+  color: #4a2fa8;
+}
+
+.reel-node.accent {
+  background: #e83e9b;
+  border-color: #ff8bc9;
+  color: #ffffff;
+}
+
+.reel-node strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.reel-node span {
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.reel-connector {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.65);
+  transform-origin: left center;
+  animation: reelBarGrow 360ms var(--ease-out-expo) both;
+}
+
+.reel-ai-caption {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.82);
+  animation: reelPopIn 420ms var(--ease-out-expo) 820ms both;
+}
+
+/* Bottom Caption & Progress */
+.showreel-caption-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.showreel-timecode {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.showreel-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.showreel-progress-fill {
+  height: 100%;
+  background: #ff69b8;
+  transition: width 100ms linear;
+}
+
+/* Controls Strip */
+.showreel-controls {
+  padding: 0.5rem 0.75rem;
+  background: #141935;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.showreel-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.showreel-play-btn:hover {
+  background: var(--color-magenta);
+  border-color: var(--color-magenta);
+}
+
+.showreel-chapters {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.showreel-chapter-btn {
+  padding: 0.22rem 0.5rem;
+  border-radius: 6px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.7rem;
+  font-weight: 800;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.showreel-chapter-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.showreel-chapter-btn.is-active {
+  background: #ffffff;
+  color: #27309c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showreel-card,
+  .showreel-glow,
+  .showreel-dot.is-live,
+  .showreel-stage,
+  .reel-bar,
+  .reel-cta-chip,
+  .reel-mini-tile,
+  .reel-float-tag,
+  .reel-kpi,
+  .reel-chart-bars span,
+  .reel-swatch-strip,
+  .mark-sq,
+  .mark-circ,
+  .reel-kinetic-words span,
+  .reel-orbit-ring,
+  .reel-node,
+  .reel-connector,
+  .reel-ai-caption {
+    animation: none !important;
+  }
+}
