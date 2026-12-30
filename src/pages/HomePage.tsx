@@ -56,8 +56,6 @@ export function HomePage() {
             </div>
 
             <div className="hero-side-col">
-              <HeroShowreel />
-
               <p className="hero-supporting-copy">{siteConfig.hero.supportingCopy}</p>
               <p className="hero-agency-note">{siteConfig.hero.agencyIntro}</p>
 
@@ -77,6 +75,11 @@ export function HomePage() {
             <span>{siteConfig.availabilityLabel}</span>
             <span>{siteConfig.contact.email}</span>
             <span>{siteConfig.locationLabel}</span>
+          </div>
+
+          {/* Prominent Full-Width Animated Web Showreel Video */}
+          <div className="hero-showreel-banner">
+            <HeroShowreel wide />
           </div>
 
           {/* 4-column visual strip echoing Image 1's vertical bands for our 4-person team */}
