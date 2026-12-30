@@ -71,6 +71,7 @@ html {
   scroll-behavior: smooth;
   color: var(--color-ink);
   background: var(--color-bg);
+  overflow-x: clip;
 }
 
 body {
@@ -80,6 +81,7 @@ body {
   background: var(--color-bg);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 h1,
@@ -145,6 +147,7 @@ svg {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 .site-main {
