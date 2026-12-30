@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
+import { CrystalBackground } from './components/CrystalBackground';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -39,6 +40,7 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <div className="site-shell">
+        <CrystalBackground />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
