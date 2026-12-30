@@ -2685,21 +2685,10 @@ svg {
   }
 }
 
+/* Keep motion graceful — never flatten all transitions to 0.01ms */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-
-  .reveal-item {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 
@@ -3538,41 +3527,58 @@ svg {
   transform: translateY(-2px);
 }
 
-/* 13. Full Reduced Motion Overrides */
-@media (prefers-reduced-motion: reduce) {
-  .page-transition,
-  .nav-intro-item,
-  .hero-line-inner,
-  .hero-preview-card,
-  .hero-supporting-copy,
-  .hero-agency-note,
-  .hero-cta-row,
-  .hero-meta-bar,
-  .hero-team-strip,
-  .filter-card-enter {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
+/* 13. Smooth, Visibly Dynamic Scroll & Page Motion System */
+.reveal-item {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 760ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+}
 
-  .about-mini-grid {
-    transform: none !important;
-  }
+.reveal-item[data-reveal='up'] {
+  transform: translate3d(0, 42px, 0);
+}
 
-  .reveal-item,
-  .reveal-item[data-reveal='image'] {
-    opacity: 1 !important;
-    clip-path: none !important;
-    transform: none !important;
-  }
+.reveal-item[data-reveal='card'] {
+  transform: translate3d(0, 52px, 0) scale(0.95);
+}
 
-  .process-grid::before {
-    transform: scaleX(1) !important;
-  }
+.reveal-item[data-reveal='left'] {
+  transform: translate3d(-44px, 0, 0);
+}
 
-  .faq-collapse {
-    transition: none !important;
+.reveal-item[data-reveal='right'] {
+  transform: translate3d(44px, 0, 0);
+}
+
+.reveal-item.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
   }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-transition {
+  animation: pageEnter 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-headline-col {
+  will-change: transform;
+  transition: transform 120ms linear;
+}
+
+.hero-team-strip {
+  will-change: transform;
 }
 
 /* =========================================================

@@ -2,6 +2,11 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const REVEAL_SELECTORS = [
+  '.page-hero .page-title',
+  '.page-hero .page-lead',
+  '.page-hero .anchor-pills',
+  '.page-hero .filter-bar',
+  '.page-hero .back-link',
   '.section-header',
   '.about-split-copy',
   '.mini-feature-card',
@@ -29,18 +34,18 @@ const REVEAL_SELECTORS = [
 ].join(', ');
 
 /**
- * Coordinates scroll-triggered reveal animations (reveal-once) and subtle
- * GPU-composited parallax movement without causing React re-renders.
- * Fully respects prefers-reduced-motion.
+ * Dynamic scroll-reveal, smooth continuous parallax, and animated snapshot
+ * counters across every page. Uses IntersectionObserver + rAF so there are
+ * zero React re-renders during scroll.
  */
 export function useScrollReveal() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const elements = Array.from(document.querySelectorAll<HTMLElement>(REVEAL_SELECTORS));
+    if (elements.length === 0) return;
 
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window)) {
       elements.forEach((el) => el.classList.add('reveal-visible'));
       return;
     }
@@ -48,7 +53,6 @@ export function useScrollReveal() {
     const siblingCounters = new WeakMap<Element, number>();
 
     elements.forEach((el) => {
-      // Skip elements inside already-visible interactive filter views if re-running
       el.classList.remove('reveal-visible');
       el.classList.add('reveal-item');
 
@@ -56,7 +60,7 @@ export function useScrollReveal() {
         el.dataset.reveal = 'timeline';
       } else if (
         el.matches(
-          '.mini-feature-card, .service-card, .project-card, .benefit-card, .process-card, .team-card, .approach-card, .value-card, .detail-card'
+          '.mini-feature-card, .service-card, .project-card, .benefit-card, .process-card, .team-card, .approach-card, .value-card, .detail-card, .mv-card'
         )
       ) {
         el.dataset.reveal = 'card';
@@ -73,7 +77,13 @@ export function useScrollReveal() {
       const parent = el.parentElement;
       if (parent) {
         const index = siblingCounters.get(parent) ?? 0;
-        const step = el.matches('.process-card') ? 95 : el.matches('.faq-item') ? 45 : 80;
+        const step = el.matches('.process-card')
+          ? 110
+          : el.matches('.faq-item')
+            ? 55
+            : el.matches('.page-hero *')
+              ? 85
+              : 95;
         const delay = Math.min(index, 6) * step;
         el.style.setProperty('--reveal-delay', `${delay}ms`);
         siblingCounters.set(parent, index + 1);
@@ -90,26 +100,82 @@ export function useScrollReveal() {
         });
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -32px 0px',
+        threshold: 0.05,
+        rootMargin: '0px 0px -18px 0px',
       }
     );
 
+    // Ensure elements already inside the viewport on page load animate in cleanly right after paint.
     const raf = window.requestAnimationFrame(() => {
       elements.forEach((el) => observer.observe(el));
     });
 
+    // Safety fallback: ensure nothing above the fold stays hidden if an observer misses a fast jump.
+    const fallbackTimer = window.setTimeout(() => {
+      const vh = window.innerHeight || 900;
+      elements.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 1.05 && rect.bottom > 0) {
+          el.classList.add('reveal-visible');
+          observer.unobserve(el);
+        }
+      });
+    }, 320);
+
     return () => {
       window.cancelAnimationFrame(raf);
+      window.clearTimeout(fallbackTimer);
       observer.disconnect();
     };
   }, [pathname]);
 
-  // Subtle GPU-composited scroll parallax for selected hero & about elements.
+  // Smooth count-up animation for snapshot numerals (04, 05, 06) when scrolled into view.
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const counters = Array.from(document.querySelectorAll<HTMLElement>('.snapshot-value'));
+    if (counters.length === 0 || !('IntersectionObserver' in window)) return;
 
+    const originals = new Map<HTMLElement, number>();
+    counters.forEach((el) => {
+      const parsed = parseInt((el.textContent || '').trim(), 10);
+      if (!Number.isNaN(parsed)) {
+        originals.set(el, parsed);
+      }
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          const target = originals.get(el);
+          if (target === undefined) return;
+          observer.unobserve(el);
+
+          const startTime = performance.now();
+          const duration = 700;
+
+          const tick = (now: number) => {
+            const t = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const value = Math.round(eased * target);
+            el.textContent = String(value).padStart(2, '0');
+            if (t < 1) {
+              window.requestAnimationFrame(tick);
+            }
+          };
+
+          window.requestAnimationFrame(tick);
+        });
+      },
+      { threshold: 0.4 }
+    );
+
+    counters.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  // Continuous GPU-composited scroll parallax for key visual blocks.
+  useEffect(() => {
     let ticking = false;
 
     const applyParallax = () => {
@@ -117,11 +183,20 @@ export function useScrollReveal() {
       const scrollY = window.scrollY;
       const vh = window.innerHeight || 800;
 
-      // Only apply subtle hero preview parallax on desktop viewports.
-      const heroPreview = document.querySelector<HTMLElement>('.showreel-card');
-      if (heroPreview && window.innerWidth >= 920) {
-        const offset = Math.min(scrollY * 0.06, 28);
-        heroPreview.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+      const showreel = document.querySelector<HTMLElement>('.showreel-card');
+      if (showreel && window.innerWidth >= 820) {
+        const offset = Math.max(-24, Math.min(28, scrollY * 0.055));
+        showreel.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+      }
+
+      const teamStrip = document.querySelector<HTMLElement>('.hero-team-strip');
+      if (teamStrip && window.innerWidth >= 920) {
+        const rect = teamStrip.getBoundingClientRect();
+        if (rect.top < vh && rect.bottom > 0) {
+          const progress = (rect.top - vh / 2) / vh;
+          const offset = Math.max(-22, Math.min(22, progress * -28));
+          teamStrip.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        }
       }
 
       const aboutGrid = document.querySelector<HTMLElement>('.about-mini-grid');
@@ -129,9 +204,15 @@ export function useScrollReveal() {
         const rect = aboutGrid.getBoundingClientRect();
         if (rect.top < vh && rect.bottom > 0) {
           const progress = (rect.top - vh / 2) / vh;
-          const offset = Math.max(-14, Math.min(14, progress * -20));
+          const offset = Math.max(-22, Math.min(22, progress * -30));
           aboutGrid.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
         }
+      }
+
+      const heroHeadline = document.querySelector<HTMLElement>('.hero-headline-col');
+      if (heroHeadline && window.innerWidth >= 920) {
+        const offset = Math.min(scrollY * 0.08, 42);
+        heroHeadline.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
       }
     };
 
