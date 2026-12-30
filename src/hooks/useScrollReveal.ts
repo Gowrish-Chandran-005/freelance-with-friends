@@ -2,13 +2,14 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const REVEAL_SELECTORS = [
-  '.page-hero .page-title',
-  '.page-hero .page-lead',
-  '.page-hero .anchor-pills',
-  '.page-hero .filter-bar',
-  '.page-hero .back-link',
   '.section-header',
   '.about-split-copy',
+  '.story-grid > div',
+  '.service-detail-header',
+  '.service-detail-intro',
+  '.service-related-block',
+  '.service-faq-block',
+  '.next-project-bar',
   '.mini-feature-card',
   '.service-card',
   '.project-card',
